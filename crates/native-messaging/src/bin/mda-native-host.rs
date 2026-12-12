@@ -54,7 +54,10 @@ async fn main() {
     let data_dir = mda_common::data_dir();
 
     if args.first().map(|s| s.as_str()) == Some("--install") {
-        let ids: Vec<String> = args.iter().skip(1).take_while(|a| !a.starts_with("--")).cloned().collect();
+        let mut ids: Vec<String> = args.iter().skip(1).take_while(|a| !a.starts_with("--")).cloned().collect();
+        if ids.is_empty() {
+            ids.push(mda_common::DEFAULT_EXTENSION_ID.to_string());
+        }
         let app = args.iter().position(|a| a == "--app").and_then(|i| args.get(i + 1)).map(PathBuf::from);
         let exe = std::env::current_exe().expect("exe path");
         match install::install(&data_dir, &exe, &ids, app.as_deref()) {

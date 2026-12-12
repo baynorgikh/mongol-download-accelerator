@@ -319,3 +319,6 @@ pub fn data_dir() -> std::path::PathBuf {
 
 /// Native messaging host-ийн нэр (Chrome manifest).
 pub const NATIVE_HOST_NAME: &str = "com.mongol.download_accelerator";
+
+/// Extension-ий тогтмол ID (manifest.json-ийн `key`-ээс гаралтай).
+pub const DEFAULT_EXTENSION_ID: &str = "dkapmkafafhnombedlcknebkdecjnhai";

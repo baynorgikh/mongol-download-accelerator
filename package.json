@@ -1,0 +1,9 @@
+{
+  "name": "mongol-download-accelerator",
+  "private": true,
+  "scripts": {
+    "build:ext": "pnpm --filter chrome-extension build",
+    "test:js": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

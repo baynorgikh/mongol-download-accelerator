@@ -1,0 +1,129 @@
+/* Монгол Download Accelerator — дизайн систем (dark / light). */
+:root,
+[data-theme="dark"] {
+  --bg: #0f1115;
+  --bg-elev: #161920;
+  --bg-elev2: #1d212a;
+  --border: #2a2f3a;
+  --text: #e8eaf0;
+  --text-dim: #9aa1b2;
+  --accent: #3d8bfd;
+  --accent-2: #22c3a6;
+  --danger: #ef5b5b;
+  --warn: #f2b84b;
+  --ok: #34c77b;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f5f6f9;
+  --bg-elev: #ffffff;
+  --bg-elev2: #eef0f5;
+  --border: #dde1ea;
+  --text: #171a21;
+  --text-dim: #5d6576;
+  --accent: #1f6feb;
+  --accent-2: #0f9e86;
+  --danger: #d93b3b;
+  --warn: #c98a12;
+  --ok: #1e9e5a;
+  --shadow: 0 8px 24px rgba(20, 30, 60, 0.12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 "Segoe UI Variable", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+input, select { font: inherit; color: var(--text); }
+.mda-mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 12px; }
+
+.mda-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--bg-elev2);
+  padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+.mda-btn:hover { border-color: var(--accent); }
+.mda-btn:active { transform: translateY(1px); }
+.mda-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mda-btn--primary:hover { filter: brightness(1.08); }
+.mda-btn:disabled { opacity: .5; cursor: default; }
+
+.mda-icon-btn {
+  display: inline-grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 8px; border: 1px solid transparent; background: transparent; cursor: pointer;
+  color: var(--text-dim); transition: background .15s, color .15s;
+}
+.mda-icon-btn:hover { background: var(--bg-elev2); color: var(--text); border-color: var(--border); }
+.mda-icon-btn--danger:hover { color: var(--danger); }
+
+.mda-input {
+  width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg-elev2); outline: none; transition: border-color .15s;
+}
+.mda-input:focus { border-color: var(--accent); }
+
+.mda-progress { height: 6px; background: var(--bg-elev2); border-radius: 99px; overflow: hidden; }
+.mda-progress__bar {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 99px; transition: width .4s ease;
+}
+.mda-progress--completed .mda-progress__bar { background: var(--ok); }
+.mda-progress--failed .mda-progress__bar { background: var(--danger); }
+.mda-progress--paused .mda-progress__bar { background: var(--warn); }
+.mda-progress__bar--indeterminate { width: 30%; animation: mda-indet 1.2s ease-in-out infinite; }
+@keyframes mda-indet { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+
+.mda-task {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-elev); animation: mda-in .2s ease;
+}
+.mda-task + .mda-task { margin-top: 8px; }
+.mda-task--compact { padding: 8px 10px; gap: 8px; border-radius: 10px; }
+@keyframes mda-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.mda-task__icon {
+  width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--bg-elev2); color: var(--accent);
+}
+.mda-task--compact .mda-task__icon { width: 30px; height: 30px; }
+.mda-task__main { min-width: 0; display: grid; gap: 6px; }
+.mda-task__top { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.mda-task__name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mda-task__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-dim); font-size: 12px; }
+.mda-task__error { color: var(--danger); font-size: 12px; }
+.mda-task__actions { display: flex; gap: 2px; }
+
+.mda-badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+  background: var(--bg-elev2); color: var(--text-dim); border: 1px solid var(--border);
+}
+.mda-badge--downloading, .mda-badge--probing, .mda-badge--verifying { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.mda-badge--completed { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.mda-badge--failed { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.mda-badge--paused { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+
+.mda-chart { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev); padding: 12px 14px; }
+.mda-chart__head { display: flex; justify-content: space-between; color: var(--text-dim); font-size: 12px; margin-bottom: 6px; }
+.mda-chart__now { color: var(--text); font-weight: 600; font-size: 14px; }
+.mda-chart__now small { color: var(--text-dim); font-weight: 400; margin-left: 6px; }
+.mda-chart__svg { width: 100%; height: 120px; display: block; }
+.mda-chart__grid { stroke: var(--border); stroke-dasharray: 3 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mda-chart__line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mda-chart__area { fill: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+.mda-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--text-dim); }
+.mda-dot--on { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+.mda-dot--off { background: var(--danger); }
+
+.mda-field { display: grid; gap: 6px; margin-bottom: 14px; }
+.mda-field > label { color: var(--text-dim); font-size: 13px; }
+.mda-check { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; cursor: pointer; }
+.mda-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.mda-empty { color: var(--text-dim); text-align: center; padding: 32px 0; }

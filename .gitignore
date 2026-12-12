@@ -5,3 +5,5 @@ dist/
 *.mda-tmp
 /tests/fixtures/generated/
 .env
+*.zip
+*.pem

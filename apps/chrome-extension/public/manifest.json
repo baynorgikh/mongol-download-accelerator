@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Монгол Download Accelerator",
+  "short_name": "MDA",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4iVMZW4pvV2EHOdUoewedQPyRsR/3ag7wXJDsZvNe46RP6UE8qGD+mqbDRlX90JgS8LE3cReXw23NPQh0EzfMGL0OyeG50rGi8ceKxQyTTug05NPR7Y5ZJyPhk5Ev4erMvGV12d/UnmsC1gy4lYq7IwxMm3JUL9QG89cE5GK1bxPmNYFol8RTkfFJxuEtEMNYjfMYE12akgHSxS6Rt8Hy6IXrTReQ3/DgMMrd/nEKOOAOFxfbni5gQ864ss9dYMgtGuo9waQVIu8jir86NYhMrc/ljDBtf+AFpcrocnkPN98LFe6hDBlSkNQdjcfjHZXOitZqdEjfr+9CbJqBD/uzQIDAQAB",
+  "description": "Файлыг олон холболтоор хурдан татаж, тасарсан таталтыг үргэлжлүүлнэ. Монгол Download Accelerator програмтай хамт ажиллана.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Монгол Download Accelerator"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "downloads",
+    "storage"
+  ],
+  "optional_permissions": [
+    "cookies"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
