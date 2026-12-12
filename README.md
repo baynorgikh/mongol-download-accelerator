@@ -3,8 +3,10 @@
 Windows-д зориулсан, Монгол хэл дээрх мэргэжлийн download manager. Файлыг HTTP Range ашиглан
 олон хэсэгт хувааж, олон холболтоор зэрэг татаж, диск рүү шууд бичиж, тасарсан таталтыг сэргээдэг.
 
-> **Одоогийн төлөв:** Phase 1–5 (Rust download engine) дууссан, тестлэгдсэн.
-> Native Messaging host, Chrome extension, Tauri desktop app (Phase 6–12) дараагийн шатанд.
+> **Одоогийн төлөв:** Engine, Native Messaging host, Chrome extension, Tauri desktop app
+> хэрэгжиж, тестлэгдсэн. Windows суулгагчийг GitHub Actions ("Windows build") үүсгэнэ.
+
+**Суулгах:** [Windows](docs/installation/README.md) · [Chrome extension](docs/installation/chrome-extension.md)
 
 ## Бүрэлдэхүүн
 
