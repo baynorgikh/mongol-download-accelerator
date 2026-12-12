@@ -14,7 +14,9 @@ futures-util = "0.3.34"
 hex = "0.4.3"
 mda-common = { version = "0.1.0", path = "../crates/common" }
 mda-download-engine = { version = "0.1.0", path = "../crates/download-engine" }
+mda-native-messaging = { version = "0.1.0", path = "../crates/native-messaging" }
 mda-storage = { version = "0.1.0", path = "../crates/storage" }
+serde_json = "1.0.157"
 sha2 = "0.11.3"
 tokio = { version = "1.54.2", features = ["full"] }
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
@@ -33,3 +35,7 @@ path = "performance/bench.rs"
 [[bin]]
 name = "mda-test-server"
 path = "fixtures/bin/test_server.rs"
+
+[[test]]
+name = "native_messaging"
+path = "integration/native_messaging.rs"

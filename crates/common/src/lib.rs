@@ -298,3 +298,24 @@ mod tests {
         assert_eq!(format_bytes(10 * 1024 * 1024 * 1024), "10.0 GB");
     }
 }
+
+/// Програмын өгөгдлийн хавтас (database, IPC тохиргоо, лог).
+/// Windows: `%LOCALAPPDATA%\MongolDownloadAccelerator`. `MDA_DATA_DIR` орчны хувьсагчаар өөрчилж болно.
+pub fn data_dir() -> std::path::PathBuf {
+    if let Ok(d) = std::env::var("MDA_DATA_DIR") {
+        return d.into();
+    }
+    if cfg!(windows) {
+        if let Ok(d) = std::env::var("LOCALAPPDATA") {
+            return std::path::Path::new(&d).join("MongolDownloadAccelerator");
+        }
+    }
+    if let Ok(d) = std::env::var("XDG_DATA_HOME") {
+        return std::path::Path::new(&d).join("mongol-download-accelerator");
+    }
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
+    std::path::Path::new(&home).join(".local/share/mongol-download-accelerator")
+}
+
+/// Native messaging host-ийн нэр (Chrome manifest).
+pub const NATIVE_HOST_NAME: &str = "com.mongol.download_accelerator";

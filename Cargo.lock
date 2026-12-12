@@ -908,6 +908,17 @@ dependencies = [
 [[package]]
 name = "mda-native-messaging"
 version = "0.1.0"
+dependencies = [
+ "mda-common",
+ "mda-download-engine",
+ "mda-storage",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+]
 
 [[package]]
 name = "mda-network"
@@ -943,7 +954,9 @@ dependencies = [
  "hex",
  "mda-common",
  "mda-download-engine",
+ "mda-native-messaging",
  "mda-storage",
+ "serde_json",
  "sha2",
  "tempfile",
  "tokio",
