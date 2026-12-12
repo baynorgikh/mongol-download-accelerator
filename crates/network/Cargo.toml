@@ -1,0 +1,14 @@
+[package]
+name = "mda-network"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+httpdate = "1.0.3"
+mda-common = { version = "0.1.0", path = "../common" }
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream", "http2", "system-proxy"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["full"] }
+tracing = "0.1.44"
+url = "2.5.9"

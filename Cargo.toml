@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/common",
+    "crates/network",
+    "crates/storage",
+    "crates/download-engine",
+    "crates/native-messaging",
+    "tests",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Mongol Download Accelerator contributors"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

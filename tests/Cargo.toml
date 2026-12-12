@@ -1,0 +1,35 @@
+[package]
+name = "mda-tests"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+path = "fixtures/lib.rs"
+
+[dependencies]
+axum = "0.8.9"
+bytes = "1.12.2"
+futures-util = "0.3.34"
+hex = "0.4.3"
+mda-common = { version = "0.1.0", path = "../crates/common" }
+mda-download-engine = { version = "0.1.0", path = "../crates/download-engine" }
+mda-storage = { version = "0.1.0", path = "../crates/storage" }
+sha2 = "0.11.3"
+tokio = { version = "1.54.2", features = ["full"] }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[[test]]
+name = "engine"
+path = "integration/engine.rs"
+
+[[bin]]
+name = "mda-bench"
+path = "performance/bench.rs"
+
+[[bin]]
+name = "mda-test-server"
+path = "fixtures/bin/test_server.rs"
