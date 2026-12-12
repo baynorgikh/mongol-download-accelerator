@@ -1,0 +1,30 @@
+[package]
+name = "mongol-download-accelerator"
+version.workspace = true
+edition.workspace = true
+description = "Монгол Download Accelerator"
+publish = false
+
+[lib]
+name = "mda_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = "2.8.0"
+
+[dependencies]
+mda-common = { version = "0.1.0", path = "../../../crates/common" }
+mda-download-engine = { version = "0.1.0", path = "../../../crates/download-engine" }
+mda-native-messaging = { version = "0.1.0", path = "../../../crates/native-messaging" }
+mda-storage = { version = "0.1.0", path = "../../../crates/storage" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tauri = { version = "2.13.0", features = ["tray-icon"] }
+tauri-plugin-autostart = "2.7.0"
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-notification = "2.8.1"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = "2.5.5"
+tokio = { version = "1.54.2", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"

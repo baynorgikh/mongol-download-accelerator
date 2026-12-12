@@ -96,11 +96,19 @@ pub struct IpcServer {
     data_dir: PathBuf,
     task: tokio::task::JoinHandle<()>,
     stop: tokio::sync::watch::Sender<bool>,
+    clients: std::sync::Arc<std::sync::atomic::AtomicUsize>,
 }
 
 impl IpcServer {
     pub fn port(&self) -> u16 {
         self.info.port
+    }
+    /// Одоо холбогдсон client (Chrome extension host)-ийн тоо.
+    pub fn client_count(&self) -> usize {
+        self.clients.load(std::sync::atomic::Ordering::Relaxed)
+    }
+    pub fn client_counter(&self) -> std::sync::Arc<std::sync::atomic::AtomicUsize> {
+        self.clients.clone()
     }
     /// Server-ийг зогсоож, бүх идэвхтэй холболтыг хаана.
     pub fn shutdown(self) {
@@ -127,6 +135,8 @@ pub async fn serve(
     write_info(data_dir, &info)?;
     let token = info.token.clone();
     let (stop, stop_rx) = tokio::sync::watch::channel(false);
+    let clients = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let clients2 = clients.clone();
     let task = tokio::spawn(async move {
         loop {
             let Ok((sock, peer)) = listener.accept().await else {
@@ -139,11 +149,14 @@ pub async fn serve(
             let token = token.clone();
             let hook = open_app.clone();
             let mut stop_rx = stop_rx.clone();
+            let counter = clients2.clone();
             tokio::spawn(async move {
+                counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let r = tokio::select! {
                     r = serve_conn(sock, engine, token, hook) => r,
                     _ = stop_rx.wait_for(|v| *v) => Ok(()),
                 };
+                counter.fetch_sub(1, std::sync::atomic::Ordering::Relaxed);
                 if let Err(e) = r {
                     debug!("IPC холболт хаагдлаа: {e}");
                 }
@@ -155,6 +168,7 @@ pub async fn serve(
         data_dir: data_dir.to_path_buf(),
         task,
         stop,
+        clients,
     })
 }
 

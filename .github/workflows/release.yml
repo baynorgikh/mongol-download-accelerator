@@ -1,0 +1,66 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Rust binaries (native host, CLI)
+        run: cargo build --release -p mda-native-messaging -p mda-download-engine
+
+      - name: Prepare Tauri sidecar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force apps/desktop-app/src-tauri/binaries | Out-Null
+          Copy-Item target/release/mda-native-host.exe apps/desktop-app/src-tauri/binaries/mda-native-host-x86_64-pc-windows-msvc.exe
+
+      - name: JS tests
+        run: pnpm -r test
+
+      - name: Build Chrome extension
+        run: pnpm --filter chrome-extension build
+
+      - name: Build desktop app + installers (NSIS, MSI)
+        working-directory: apps/desktop-app
+        run: pnpm tauri build
+
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item target/release/bundle/nsis/*.exe out/
+          Copy-Item target/release/bundle/msi/*.msi out/
+          Copy-Item apps/chrome-extension/*.zip out/
+          Copy-Item target/release/mda-cli.exe out/
+          Copy-Item target/release/mda-native-host.exe out/
+          Get-ChildItem out | Format-Table Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mongol-download-accelerator-windows
+          path: out/*
+
+      - name: GitHub Release (tag үед)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
