@@ -6,6 +6,9 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -64,3 +67,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: out/*
+          prerelease: true
+          name: Монгол Download Accelerator ${{ github.ref_name }}
