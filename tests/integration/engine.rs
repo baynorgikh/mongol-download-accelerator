@@ -295,7 +295,9 @@ async fn t09_pause_resume() {
     assert_eq!(server.stats().active.load(Ordering::SeqCst), 0);
     let sent_at_pause = server.stats().bytes_sent.load(Ordering::SeqCst);
 
-    server.update(|c| c.per_conn_bps = None);
+    // Хурдыг бага зэрэг хязгаарлана: хязгааргүй loopback дээр (ялангуяа Windows) хэсэг
+    // хуваагдах үед TCP буфер дүүргэсэн илүү байт сервер талд "илгээсэн" гэж тоологддог.
+    server.update(|c| c.per_conn_bps = Some(6 * MB));
     env.engine.resume(id).unwrap();
     let snap = wait_final(&env.engine, id, Duration::from_secs(30)).await;
     assert_file_ok(&snap, &server);
@@ -325,7 +327,7 @@ async fn t11_engine_restart_recovery() {
         before = engine.get(id).unwrap().downloaded;
     }
     let sent_before = server.stats().bytes_sent.load(Ordering::SeqCst);
-    server.update(|c| c.per_conn_bps = None);
+    server.update(|c| c.per_conn_bps = Some(6 * MB)); // t09-ийн тайлбарыг үз
     let engine = engine_at(dir.path());
     assert_eq!(engine.restore().unwrap(), 1);
     let snap = wait_final(&engine, id, Duration::from_secs(30)).await;
