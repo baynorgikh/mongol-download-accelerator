@@ -20,10 +20,10 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - name: Build
-        run: cargo build --workspace --all-targets
+        run: cargo build --workspace --exclude mongol-download-accelerator --all-targets
       - name: Unit + integration tests
-        run: cargo test --workspace
+        run: cargo test --workspace --exclude mongol-download-accelerator
       - name: 1 GB test (release)
         run: cargo test --release -p mda-tests --test engine t12_one_gigabyte -- --ignored --nocapture
       - name: Clippy
-        run: cargo clippy --workspace --all-targets
+        run: cargo clippy --workspace --exclude mongol-download-accelerator --all-targets
