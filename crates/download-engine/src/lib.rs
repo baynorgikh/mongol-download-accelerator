@@ -13,6 +13,6 @@ pub mod segments;
 pub mod speed;
 pub mod task;
 
-pub use engine::{AddRequest, Engine, EngineError, EngineOptions};
+pub use engine::{AddRequest, Engine, EngineError, EngineOptions, MAX_UNFINISHED_TASKS};
 pub use mda_common as common;
 pub use mda_storage::Storage;

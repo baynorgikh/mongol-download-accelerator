@@ -33,7 +33,7 @@ Fault injection: холболт тасалгах, byte эвдэх, 5xx, 429/403 
 | 7 | HTTP 416 | `t07_http_416_handling`, `t07b_416_mid_download_reports_error` | ✓ |
 | 8 | Network interruption | `t08_network_interruption` (12 холболт дунд нь тасарна) | ✓ |
 | 9 | Pause/Resume (тасарсан байрлалаас) | `t09_pause_resume` | ✓ |
-| 10 | Browser restart | Phase 6–7-д (native host reconnect) | хийгдэнэ |
+| 10 | Browser restart | `nm03_browser_restart_download_continues` + extension E2E (жинхэнэ Chrome хаагаад дахин нээх) | ✓ |
 | 11 | Native Engine restart | `t11_engine_restart_recovery` | ✓ |
 | 12 | 1 GB | `t12_one_gigabyte` (`--ignored`) | ✓ |
 | 13 | 10 GB | `t13_ten_gigabytes` (`--ignored`) | ✓ |
@@ -50,5 +50,7 @@ Fault injection: холболт тасалгах, byte эвдэх, 5xx, 429/403 
 | + | Хурдны хязгаар | `t24_speed_limit` | ✓ |
 | + | Content-Length-гүй | `t25_unknown_length` | ✓ |
 | + | Таталтын дараалал | `t26_queue_limits_concurrent_downloads` | ✓ |
+| + | Resource limit (дуусаагүй таталт ≤1000) | `t27_unfinished_task_limit` | ✓ |
+| + | Native messaging: event, validation, reconnect, app асаах, IPC токен | `nm01`–`nm06` | ✓ |
 
 Benchmark: [benchmark-results.md](benchmark-results.md)

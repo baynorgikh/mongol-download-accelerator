@@ -213,3 +213,23 @@ export function kindLabel(lang: Lang, k: string): string {
 export function missingKeys(): Key[] {
   return (Object.keys(mn) as Key[]).filter((k) => !en[k]);
 }
+
+// Протоколын алдааны кодыг хэлээр орчуулна (engine-ийн мессеж Монгол хэл дээр ирдэг).
+const errEn: Record<string, string> = {
+  invalid_request: "Invalid request",
+  invalid_url: "Invalid URL (only HTTP/HTTPS links are allowed)",
+  not_found: "Download not found",
+  engine_unavailable: "The desktop app is not running or not reachable",
+  internal: "Internal error",
+  unsupported_version: "Version mismatch: update the extension and the app",
+  too_large: "Message is too large",
+  forbidden_origin: "This extension is not allowed to connect",
+  disconnected: "Connection closed",
+  timeout: "No response (timeout)",
+};
+
+export function errorText(lang: Lang, err?: { code?: string; message?: string } | null): string {
+  if (!err) return t(lang, "errGeneric");
+  if (lang === "en") return (err.code && errEn[err.code]) || t(lang, "errGeneric");
+  return err.message || t(lang, "errGeneric");
+}

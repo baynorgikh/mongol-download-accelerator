@@ -10,7 +10,7 @@ GitHub дээрх **Actions → "Windows build"** workflow-ийн хамгийн
 |---|---|
 | `Mongol Download Accelerator_<хувилбар>_x64-setup.exe` | NSIS суулгагч (зөвлөж байна, админ эрх шаардахгүй) |
 | `Mongol Download Accelerator_<хувилбар>_x64_en-US.msi` | MSI суулгагч (байгууллагын тараалтад) |
-| `mongol-download-accelerator-extension.zip` | Chrome extension |
+| `mongol-download-accelerator-extension-<хувилбар>.zip` | Chrome extension |
 | `mda-native-host.exe`, `mda-cli.exe` | Тусдаа хэрэгслүүд (суулгагч дотор аль хэдийн багтсан) |
 
 ## 2. Суулгах

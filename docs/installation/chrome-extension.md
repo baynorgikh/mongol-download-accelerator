@@ -5,7 +5,7 @@ Native host зөвхөн энэ ID-тай extension-тэй холбогдоно.
 
 ## Суулгах (Developer mode)
 
-1. `mongol-download-accelerator-extension.zip`-ийг задална (жишээ нь `C:\MDA\extension`).
+1. `mongol-download-accelerator-extension-<хувилбар>.zip`-ийг задална (жишээ нь `C:\MDA\extension`).
    Эсвэл эх кодоос: `pnpm --filter chrome-extension build` → `apps/chrome-extension/dist`.
 2. Chrome-д `chrome://extensions` нээнэ → баруун дээд буланд **Developer mode**-г асаана.
 3. **Load unpacked** → задалсан хавтсыг сонгоно.

@@ -649,3 +649,27 @@ async fn big_file(size: u64, conns: u32) {
     );
     assert_file_ok(&snap, &server);
 }
+
+// 27. Resource limit: дуусаагүй таталтын тоо хязгаартай
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn t27_unfinished_task_limit() {
+    let env = env();
+    for i in 0..mda_download_engine::MAX_UNFINISHED_TASKS {
+        env.engine
+            .add(AddRequest {
+                url: format!("http://127.0.0.1:9/f/{i}.bin"),
+                start_paused: true,
+                ..Default::default()
+            })
+            .unwrap();
+    }
+    let err = env
+        .engine
+        .add(AddRequest {
+            url: "http://127.0.0.1:9/f/extra.bin".into(),
+            start_paused: true,
+            ..Default::default()
+        })
+        .unwrap_err();
+    assert!(err.to_string().contains("хэт олон"), "{err}");
+}

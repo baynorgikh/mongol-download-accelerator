@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
-import { TaskRow, t, IconBolt, IconGear, formatSpeed } from "@mda/ui";
+import { TaskRow, t, IconBolt, IconGear, formatSpeed, errorText } from "@mda/ui";
 import { useBackground } from "../useBackground";
 import { ConnBadge } from "./shared";
 import "./pages.css";
@@ -18,7 +18,7 @@ function Popup() {
     if (!url.trim()) return;
     const r = await send({ type: "add", url: url.trim() });
     if (r.ok) { setUrl(""); setMsg(t(lang, "extAdded")); }
-    else setMsg(r.error?.message ?? t(lang, "errGeneric"));
+    else setMsg(errorText(lang, r.error));
     setTimeout(() => setMsg(null), 3000);
   };
 

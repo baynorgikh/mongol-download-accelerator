@@ -38,7 +38,7 @@ docs/                     Архитектур, протокол, тест, су
 * Дискний сул зайн шалгалт, path traversal хамгаалалт, хурдны хязгаар, таталтын дараалал
 
 Дэлгэрэнгүй: [docs/architecture](docs/architecture/README.md) · [протокол](docs/protocol/README.md) ·
-[тест](docs/testing/README.md) · [benchmark](docs/testing/benchmark-results.md)
+[аюулгүй байдал](docs/architecture/security.md) · [тест](docs/testing/README.md) · [benchmark](docs/testing/benchmark-results.md)
 
 ## Хөгжүүлэх орчин
 

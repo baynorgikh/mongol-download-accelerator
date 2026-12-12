@@ -6,6 +6,9 @@
 //! * Мөр бүр нэг JSON (NDJSON), мөрийн урт ≤ 1 MiB.
 
 use crate::handler::{handle, OpenAppHook};
+/// Зэрэг холбогдох IPC клиентийн дээд тоо (extension-ий цонх бүр нэг bridge үүсгэнэ).
+pub const MAX_IPC_CLIENTS: usize = 64;
+
 use mda_common::protocol::{codes, parse_request, EngineEvent, Outbound, MAX_INBOUND_MESSAGE};
 use mda_download_engine::Engine;
 use serde::{Deserialize, Serialize};
@@ -143,6 +146,12 @@ pub async fn serve(
                 continue;
             };
             if !peer.ip().is_loopback() {
+                continue;
+            }
+            // Resource limit: зэрэг холбогдох IPC клиентийн тоо
+            if clients2.load(std::sync::atomic::Ordering::Relaxed) >= MAX_IPC_CLIENTS {
+                warn!("IPC клиент хэт олон — холболтыг татгалзлаа");
+                drop(sock);
                 continue;
             }
             let engine = engine.clone();

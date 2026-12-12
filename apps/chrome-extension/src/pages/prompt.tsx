@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
-import { t, formatBytes, IconBolt } from "@mda/ui";
+import { t, formatBytes, IconBolt, errorText } from "@mda/ui";
 import { loadSettings } from "../settings";
 import "./pages.css";
 
@@ -11,14 +11,14 @@ function Prompt() {
   const [info, setInfo] = useState<{ url: string; filename: string; totalBytes: number } | null>(null);
   const [port] = useState(() => chrome.runtime.connect({ name: "ui" }));
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<{ code?: string; message?: string } | null>(null);
 
   useEffect(() => {
     loadSettings().then((s) => { setLang(s.lang); document.documentElement.dataset.theme = s.theme; });
     port.onMessage.addListener((m) => {
       if (m.type !== "reply") return;
       if (m.rid === 1) setInfo(m.result);
-      if (m.rid === 2) { if (m.ok) window.close(); else { setBusy(false); setErr(m.error?.message ?? "Алдаа"); } }
+      if (m.rid === 2) { if (m.ok) window.close(); else { setBusy(false); setErr(m.error ?? {}); } }
     });
     port.postMessage({ type: "prompt_info", id, rid: 1 });
   }, [port]);
@@ -32,7 +32,7 @@ function Prompt() {
       {info && <div className="prompt__file"><b>{name}</b><span>{info.totalBytes > 0 ? formatBytes(info.totalBytes) : t(lang, "unknownSize")}</span>
         <small title={info.url}>{new URL(info.url).host}</small></div>}
       <p>{t(lang, "extPromptBody")}</p>
-      {err && <div className="mda-task__error">{err}</div>}
+      {err && <div className="mda-task__error">{errorText(lang, err)}</div>}
       <div className="prompt__btns">
         <button className="mda-btn" disabled={busy} onClick={() => answer(false)}>{t(lang, "useChrome")}</button>
         <button className="mda-btn mda-btn--primary" disabled={busy || !info} onClick={() => answer(true)}>{t(lang, "accelerate")}</button>

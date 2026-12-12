@@ -15,6 +15,9 @@ use tokio::sync::broadcast;
 use tokio_util::sync::CancellationToken;
 use tracing::{info, warn};
 
+/// Нэг дор хадгалах дуусаагүй таталтын дээд тоо.
+pub const MAX_UNFINISHED_TASKS: usize = 1000;
+
 #[derive(Debug, thiserror::Error)]
 pub enum EngineError {
     #[error("{0}")]
@@ -206,6 +209,24 @@ impl Engine {
 
     pub fn add(&self, req: AddRequest) -> Result<TaskSnapshot, EngineError> {
         sanitize::validate_url(&req.url).map_err(|e| EngineError::InvalidUrl(e.message_mn()))?;
+        // Resource limit: дуусаагүй таталтын тоог хязгаарлана (санамсаргүй/хорлонтой үерээс хамгаална)
+        let unfinished = {
+            let tasks = self.inner.tasks.lock().unwrap();
+            tasks
+                .values()
+                .filter(|e| {
+                    !matches!(
+                        e.record.lock().unwrap().status,
+                        TaskStatus::Completed | TaskStatus::Cancelled
+                    )
+                })
+                .count()
+        };
+        if unfinished >= MAX_UNFINISHED_TASKS {
+            return Err(EngineError::Invalid(format!(
+                "Дуусаагүй таталт хэт олон байна (дээд хязгаар {MAX_UNFINISHED_TASKS})"
+            )));
+        }
         let settings = self.settings();
         let connections = mda_common::normalize_connections(
             req.connections.unwrap_or(settings.default_connections),

@@ -59,3 +59,13 @@ describe("events", () => {
     expect(matchesFilter(task({ status: "completed" }), "active")).toBe(false);
   });
 });
+
+import { errorText } from "../src/i18n";
+describe("errorText", () => {
+  it("translates codes in English, keeps engine message in Mongolian", () => {
+    expect(errorText("en", { code: "invalid_url", message: "URL буруу" })).toMatch(/Invalid URL/);
+    expect(errorText("mn", { code: "invalid_url", message: "URL буруу" })).toBe("URL буруу");
+    expect(errorText("en", { code: "weird" })).toBe("Something went wrong");
+    expect(errorText("mn", null)).toBe("Алдаа гарлаа");
+  });
+});
